@@ -201,18 +201,6 @@ c:\Users\alumno.ET26\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada-
 c:\Users\alumno.ET26\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\obj\Debug\net9.0\ref\Eternal Plague.dll
 c:\Users\alumno.ET26\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\pollo mecha me cha.xnb
 c:\Users\alumno.ET26\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\serpiente.xnb
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\obj\Debug\net9.0\mgcb.tool.restore
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\Font\FontPrincipal.xnb
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\Alacran_mini_caminando.xnb
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\Atlasalacran-definition.xml
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\Atlasfumigador-definition.xml
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\fumigador.xnb
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\PisoPared.xnb
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\pollo mecha me cha.xnb
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\serpiente.xnb
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\tilemap-definition.xml
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\tilemap-paredes.xml
-C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\tilemap-piso.xml
 C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Eternal Plague.exe
 C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Eternal Plague.deps.json
 C:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Eternal Plague.runtimeconfig.json
@@ -308,3 +296,24 @@ c:\Users\ASUS\documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Dev
 c:\Users\ASUS\documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\MonoGameGum.dll
 c:\Users\ASUS\documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
 c:\Users\ASUS\documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\TextCopy.dll
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\CsvHelper.dll
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\GumCommon.dll
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\FlatRedBall.InterpolationCore.dll
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\MonoGameGum.dll
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\TextCopy.dll
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\obj\Debug\net9.0\mgcb.tool.restore
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\audio\ui.xnb
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\Font\FontPrincipal.xnb
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\Alacran_mini_caminando.xnb
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\Atlarata-definition.xml
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\Atlasalacran-definition.xml
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\Atlasfumigador-definition.xml
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\Fumigador.xnb
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\PisoPared.xnb
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\pollo mecha me cha.xnb
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\rata.xnb
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\serpiente.xnb
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\tilemap-definition.xml
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\tilemap-paredes.xml
+c:\Users\laugt\Desktop\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\tilemap-piso.xml
