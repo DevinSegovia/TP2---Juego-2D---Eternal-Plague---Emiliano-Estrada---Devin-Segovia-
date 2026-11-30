@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj": {}
+    "c:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj": {}
   },
   "projects": {
-    "C:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj": {
+    "c:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj",
+        "projectUniqueName": "c:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj",
         "projectName": "MonoGameLibrary",
-        "projectPath": "C:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj",
+        "projectPath": "c:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj",
         "packagesPath": "C:\\Users\\laugt\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\obj\\",
+        "outputPath": "c:\\Users\\laugt\\Desktop\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\laugt\\AppData\\Roaming\\NuGet\\NuGet.Config",
