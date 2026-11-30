@@ -26,25 +26,36 @@ public class GameScene : Scene
             Direction = direction;
         }
     }
-
-    private const int s_cantidadAlacranes = 6, s_tamanoProyectil = 8;
-    private int cantOleadas = 0;
+    public class Enemigo
+    {
+        public Vector2 Position { get; set; }
+        public int Vida { get; set; }
+        public float Velocidad { get; set; }
+        public Enemigo(Vector2 position, int vida, float velocidad)
+        {
+            Position = position;
+            Vida = vida;
+            Velocidad = velocidad;
+        }
+    }
+    private const int s_tamanoProyectil = 8;
+    private int s_cantidadenemigos = 6, cantOleadas = 0, _fumAncho = 24, _fumAlto = 24, _rataAncho = 29, _rataAlto = 49;
+    private int[,] _posicionesspawnx, _posicionesspawny;
     private static readonly Vector2 s_posicionInicial = new(50, 80);
-    private Vector2 _fum_posicion, _fum_origen;
-    private AnimatedSprite _fumigadorSprite,_fumigadorSpritemovimientolateral,_fumigadorSpritemovimiento,alacranspritemovimento;
+    private Vector2 _fum_posicion, _fum_origen, prueba;
+    private AnimatedSprite _fumigadorSprite, _fumigadorSpritemovimientolateral, _fumigadorSpritemovimiento, alacranspritemovimento, rataSpritemovimiento;
     private Texture2D _texturaProyectil;
     private float rotar, velocidad = 1.0f;
-    private bool isws=false, isad=false;
-    private TextureAtlas atlasalcran,atlas;
+    private bool isws = false, isad = false;
+    private TextureAtlas atlasalcran, atlas, atlasrata;
 
-    private readonly List<Vector2> _alacranes = new();
+    private readonly List<Enemigo> _alacranes = new(), _ratas = new();
     private readonly List<Projectile> _proyectiles = new();
 
     private List<Rectangle> _colisiones = new List<Rectangle>();
 
     private Tilemap _piso, _paredes;
-    private int _fumAncho = 24, _fumAlto = 24;
-     private bool ChocaConPared(Vector2 posicion) //fija al jugador si choca con la pared
+    private bool ChocaConPared(Vector2 posicion) //fija al jugador si choca con la pared
     {
         Rectangle jugador = new Rectangle(
             (int)posicion.X - _fumAncho / 2,
@@ -64,13 +75,42 @@ public class GameScene : Scene
     public override void Initialize()
     {
         // TODO: Add your initialization logic here
+        prueba = new Vector2(1200, 768);
+        _posicionesspawnx = new int[7, 2];
+        _posicionesspawny = new int[5, 2];
+        _posicionesspawnx[0, 0] = 160;
+        _posicionesspawnx[0, 1] = 320;
+        _posicionesspawnx[1, 0] = 352;
+        _posicionesspawnx[1, 1] = 608;
+        _posicionesspawnx[2, 0] = 640;
+        _posicionesspawnx[2, 1] = 1088;
+        _posicionesspawnx[3, 0] = 1120;
+        _posicionesspawnx[3, 1] = 1248;
+        _posicionesspawnx[4, 0] = 160;
+        _posicionesspawnx[4, 1] = 608;
+        _posicionesspawnx[5, 0] = 160;
+        _posicionesspawnx[5, 1] = 608;
+        _posicionesspawnx[6, 0] = 640;
+        _posicionesspawnx[6, 1] = 896;
+        _posicionesspawny[0, 0] = 128;
+        _posicionesspawny[0, 1] = 288;
+        _posicionesspawny[1, 0] = 128;
+        _posicionesspawny[1, 1] = 768;
+        _posicionesspawny[2, 0] = 320;
+        _posicionesspawny[2, 1] = 544;
+        _posicionesspawny[3, 0] = 576;
+        _posicionesspawny[3, 1] = 768;
+        _posicionesspawny[4, 0] = 544;
+        _posicionesspawny[4, 1] = 768;
         base.Initialize();
     }
-     public override void LoadContent()
+    public override void LoadContent()
     {
-         atlas = TextureAtlas.FromFile(Content, "images/Atlasfumigador-definition.xml");
-         atlasalcran = TextureAtlas.FromFile(Content, "images/Atlasalacran-definition.xml");
+        atlas = TextureAtlas.FromFile(Content, "images/Atlasfumigador-definition.xml");
+        atlasalcran = TextureAtlas.FromFile(Content, "images/Atlasalacran-definition.xml");
+        atlasrata = TextureAtlas.FromFile(Content, "images/Atlarata-definition.xml");
         alacranspritemovimento = atlasalcran.CreateAnimatedSprite("alacran-movimiento");
+        rataSpritemovimiento = atlasrata.CreateAnimatedSprite("rata-movimiento");
         font = Content.Load<SpriteFont>("Font/FontPrincipal");
         _fumigadorSprite = atlas.CreateAnimatedSprite("fumigador-quieto");
         _fumigadorSpritemovimientolateral = atlas.CreateAnimatedSprite("fumigador-movimientocostado");
@@ -104,273 +144,336 @@ public class GameScene : Scene
             }
         }
 
-        _alacranes.AddRange(GenerarPosicionesAlacranes());
+        _alacranes.AddRange(GenerarPosicionesAlacranes("alacran"));
 
         // TODO: use this.Content to load your game content here
     }
     public override void Update(GameTime gameTime)
-{
-    CheckKeyboardInput();
+    {
+        CheckKeyboardInput();
         _fumigadorSprite.Update(gameTime);
         _fumigadorSpritemovimientolateral.Update(gameTime);
         _fumigadorSpritemovimiento.Update(gameTime);
         ActualizarProyectiles(gameTime);
         for (int i = 0; i < _alacranes.Count; i++)
         {
-            Vector2 direccion = _fum_posicion - _alacranes[i];
+            Vector2 direccion = _fum_posicion - _alacranes[i].Position;
             if (direccion != Vector2.Zero)
             {
                 direccion.Normalize();
             }
 
-            Vector2 posicionAnterior = _alacranes[i];
-            Vector2 movimiento = direccion * velocidad * (float)gameTime.ElapsedGameTime.TotalSeconds * 60f;
+            Vector2 posicionAnterior = _alacranes[i].Position;
+            Vector2 movimiento = direccion * _alacranes[i].Velocidad * (float)gameTime.ElapsedGameTime.TotalSeconds * 60f;
 
             Vector2 nuevaPosicion = new(posicionAnterior.X + movimiento.X, posicionAnterior.Y);
             if (!ChocaConParedAlacran(nuevaPosicion))
             {
-                _alacranes[i] = nuevaPosicion;
+                _alacranes[i].Position = nuevaPosicion;
             }
 
-            nuevaPosicion = new(_alacranes[i].X, posicionAnterior.Y + movimiento.Y);
+            nuevaPosicion = new(_alacranes[i].Position.X, posicionAnterior.Y + movimiento.Y);
             if (!ChocaConParedAlacran(nuevaPosicion))
             {
-                _alacranes[i] = nuevaPosicion;
+                _alacranes[i].Position = nuevaPosicion;
             }
 
-            if (ChocaConAlacran(_fum_posicion, _alacranes[i]))
+            if (ChocaConAlacran(_fum_posicion, _alacranes[i].Position))
             {
                 _fum_posicion = s_posicionInicial;
-                Core.ChangeScene(new GameOverScene()); 
+                Core.ChangeScene(new GameOverScene());
             }
         }
 
         if (_alacranes.Count == 0)
         {
-            _alacranes.AddRange(GenerarPosicionesAlacranes());
-            if (cantOleadas < 5){
-            velocidad += 0.2f;
+            _alacranes.AddRange(GenerarPosicionesAlacranes("alacran"));
+            if (cantOleadas < 5)
+            {
+                velocidad += 0.2f;
             }
             cantOleadas++;
         }
-
+        rataSpritemovimiento.Update(gameTime);
         alacranspritemovimento.Update(gameTime);
 
-    base.Update(gameTime);
-}
-private void Disparar(Vector2 direccion)
-{
-    Vector2 posicion = _fum_posicion + direccion * (_fumAncho / 2f + s_tamanoProyectil / 2f);
-    _proyectiles.Add(new Projectile(posicion, direccion));
-}
-
-private Rectangle ObtenerHitboxProyectil(Vector2 posicion)
-{
-    int mitad = s_tamanoProyectil / 2;
-    return new Rectangle(
-        (int)posicion.X - mitad,
-        (int)posicion.Y - mitad,
-        s_tamanoProyectil,
-        s_tamanoProyectil
-    );
-}
-
-private Rectangle ObtenerHitboxAlacran(Vector2 posicion)
-{
-    return new Rectangle(
-        (int)posicion.X - _fumAncho / 2,
-        (int)posicion.Y - _fumAlto / 2,
-        _fumAncho,
-        _fumAlto
-    );
-}
-
-private void ActualizarProyectiles(GameTime gameTime)
-{
-    float distancia = 300f * (float)gameTime.ElapsedGameTime.TotalSeconds;
-
-    for (int i = _proyectiles.Count - 1; i >= 0; i--)
-    {
-        Projectile proyectil = _proyectiles[i];
-        proyectil.Position += proyectil.Direction * distancia;
-        Rectangle hitboxProyectil = ObtenerHitboxProyectil(proyectil.Position);
-
-        if (_colisiones.Exists(pared => pared.Intersects(hitboxProyectil)))
-        {
-            _proyectiles.RemoveAt(i);
-            continue;
-        }
-
-        bool impacto = false;
-        for (int j = _alacranes.Count - 1; j >= 0; j--)
-        {
-            if (hitboxProyectil.Intersects(ObtenerHitboxAlacran(_alacranes[j])))
-            {
-                _alacranes.RemoveAt(j);
-                impacto = true;
-                break;
-            }
-        }
-
-        if (impacto)
-        {
-            _proyectiles.RemoveAt(i);
-        }
+        base.Update(gameTime);
     }
-}
-private List<Vector2> GenerarPosicionesAlacranes()
-{
-    List<Vector2> posicionesDisponibles = new();
-
-    for (int fila = 0; fila < _paredes.Rows; fila++)
+    private void Disparar(Vector2 direccion)
     {
-        for (int columna = 0; columna < _paredes.Columns; columna++)
+        Vector2 posicion = _fum_posicion + direccion * (_fumAncho / 2f + s_tamanoProyectil / 2f);
+        _proyectiles.Add(new Projectile(posicion, direccion));
+    }
+
+    private Rectangle ObtenerHitboxProyectil(Vector2 posicion)
+    {
+        int mitad = s_tamanoProyectil / 2;
+        return new Rectangle(
+            (int)posicion.X - mitad,
+            (int)posicion.Y - mitad,
+            s_tamanoProyectil,
+            s_tamanoProyectil
+        );
+    }
+
+    private Rectangle ObtenerHitboxAlacran(Vector2 posicion)
+    {
+        return new Rectangle(
+            (int)posicion.X - _fumAncho / 2,
+            (int)posicion.Y - _fumAlto / 2,
+            _fumAncho,
+            _fumAlto
+        );
+    }
+    private Rectangle ObtenerHitboxRata(Vector2 posicion)
+    {
+        return new Rectangle(
+            (int)posicion.X - _rataAncho / 2,
+            (int)posicion.Y - _rataAlto / 2,
+            _rataAncho,
+            _rataAlto
+        );
+    }
+
+    private void ActualizarProyectiles(GameTime gameTime)
+    {
+        float distancia = 300f * (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        for (int i = _proyectiles.Count - 1; i >= 0; i--)
         {
-            if (fila < 2 || fila >= _paredes.Rows - 2
-                || columna < 2 || columna >= _paredes.Columns - 2)
+            Projectile proyectil = _proyectiles[i];
+            proyectil.Position += proyectil.Direction * distancia;
+            Rectangle hitboxProyectil = ObtenerHitboxProyectil(proyectil.Position);
+
+            if (_colisiones.Exists(pared => pared.Intersects(hitboxProyectil)))
             {
+                _proyectiles.RemoveAt(i);
                 continue;
             }
 
-            Vector2 posicion = new(
-                (columna + 0.5f) * _paredes.TileWidth,
-                (fila + 0.5f) * _paredes.TileHeight
-            );
-
-            if (!ChocaConParedAlacran(posicion)
-                && Vector2.Distance(posicion, s_posicionInicial) >= 96)
+            bool impacto = false;
+            for (int j = _alacranes.Count - 1; j >= 0; j--)
             {
-                posicionesDisponibles.Add(posicion);
+                /*if(hitboxProyectil.Intersects(ObtenerHitboxRata(_alacranes[j])))
+                {
+
+                    impacto = true;
+                    break;
+                }*/
+                if (hitboxProyectil.Intersects(ObtenerHitboxAlacran(_alacranes[j].Position)))
+                {
+                    _alacranes.RemoveAt(j);
+                    impacto = true;
+                    break;
+                }
+            }
+
+            if (impacto)
+            {
+                _proyectiles.RemoveAt(i);
             }
         }
     }
-
-    for (int i = posicionesDisponibles.Count - 1; i > 0; i--)
+    private List<Enemigo> GenerarPosicionesAlacranes(string tipoEnemigo)
     {
-        int indiceAleatorio = Random.Shared.Next(i + 1);
-        (posicionesDisponibles[i], posicionesDisponibles[indiceAleatorio]) =
-            (posicionesDisponibles[indiceAleatorio], posicionesDisponibles[i]);
-    }
+        List<Enemigo> enemigo = new();
 
-    List<Vector2> posicionesElegidas = new();
-    foreach (Vector2 posicion in posicionesDisponibles)
-    {
-        bool demasiadoCerca = false;
-        foreach (Vector2 elegida in posicionesElegidas)
+        if (tipoEnemigo == "alacran")
         {
-            if (Vector2.Distance(posicion, elegida) < 96)
+            for (int i = 0; i < s_cantidadenemigos; i++)
             {
-                demasiadoCerca = true;
-                break;
+                int maxX = _posicionesspawnx[i, 1] - 28;
+                int minX = _posicionesspawnx[i, 0] + 28;
+                if (i < 2)
+                {
+                    int maxY = _posicionesspawny[0, 1] - 28;
+                    int minY = _posicionesspawny[0, 0] + 28;
+                    int x = Random.Shared.Next(minX, maxX + 1);
+                    int y = Random.Shared.Next(minY, maxY + 1);
+                    if (Vector2.Distance(new Vector2(x, y), _fum_posicion) < 96)
+                    {
+                        i--;
+                        continue;
+                    }
+                    enemigo.Add(new Enemigo(new Vector2(x, y), 1, velocidad));
+                }
+                else
+                {
+                    int maxY = _posicionesspawny[i-2, 1] - 28;
+                    int minY = _posicionesspawny[i-2, 0] + 28;
+                    int x = Random.Shared.Next(minX, maxX + 1);
+                    int y = Random.Shared.Next(minY, maxY + 1);
+                    if (Vector2.Distance(new Vector2(x, y), _fum_posicion) < 96)
+                    {
+                        i--;
+                        continue;
+                    }
+                    enemigo.Add(new Enemigo(new Vector2(x, y), 1, velocidad));
+                }
+
             }
         }
-
-        if (!demasiadoCerca)
+        else if (tipoEnemigo == "rata")
         {
-            posicionesElegidas.Add(posicion);
-            if (posicionesElegidas.Count == s_cantidadAlacranes)
+            for (int i = 0; i < s_cantidadenemigos; i++)
             {
-                return posicionesElegidas;
+                int maxX = _posicionesspawnx[i, 1] - 29;
+                int minX = _posicionesspawnx[i, 0] + 29;
+                if (i < 2)
+                {
+                    int maxY = _posicionesspawny[0, 1] - 49;
+                    int minY = _posicionesspawny[0, 0] + 49;
+                    int x = Random.Shared.Next(minX, maxX + 1);
+                    int y = Random.Shared.Next(minY, maxY + 1);
+                    if (Vector2.Distance(new Vector2(x, y), _fum_posicion) < 96)
+                    {
+                        i--;
+                        continue;
+                    }
+                    enemigo.Add(new Enemigo(new Vector2(x, y), 3, velocidad));
+                }
+                else
+                {
+                    int maxY = _posicionesspawny[i-2, 1] - 49;
+                    int minY = _posicionesspawny[i-2, 0] + 49;
+                    int x = Random.Shared.Next(minX, maxX + 1);
+                    int y = Random.Shared.Next(minY, maxY + 1);
+                    if (Vector2.Distance(new Vector2(x, y), _fum_posicion) < 96)
+                    {
+                        i--;
+                        continue;
+                    }
+                    enemigo.Add(new Enemigo(new Vector2(x, y), 3, velocidad));
+                }
+
             }
         }
+        /*for (int i = enemigo.Count - 1; i > 0; i--)
+        {
+            int indiceAleatorio = Random.Shared.Next(i + 1);
+            (enemigo[i], enemigo[indiceAleatorio]) =
+                (enemigo[indiceAleatorio], enemigo[i]);
+        } */
+
+        List<Enemigo> posicionesElegidas = new();
+        foreach (Enemigo enemigos in enemigo)
+        {
+            bool demasiadoCerca = false;
+            foreach (Enemigo elegido in posicionesElegidas)
+            {
+                if (Vector2.Distance(enemigos.Position, elegido.Position) < 32)
+                {
+                    demasiadoCerca = true;
+                    break;
+                }
+            }
+
+            if (!demasiadoCerca)
+            {
+                posicionesElegidas.Add(enemigos);
+                if (posicionesElegidas.Count == s_cantidadenemigos)
+                {
+                    return posicionesElegidas;
+                }
+            }
+        }
+
+        throw new InvalidOperationException(
+            $"No hay suficientes posiciones libres para colocar {s_cantidadenemigos} enemigos."
+        );
     }
-
-    throw new InvalidOperationException(
-        $"No hay suficientes posiciones libres para colocar {s_cantidadAlacranes} alacranes."
-    );
-}
-private bool ChocaConParedAlacran(Vector2 posicion)
-{
-    Rectangle enemigoRect = new Rectangle(
-        (int)posicion.X - _fumAncho / 2,
-        (int)posicion.Y - _fumAlto / 2, 
-        _fumAncho, 
-        _fumAlto
-    );
-
-    foreach (Rectangle pared in _colisiones)
+    private bool ChocaConParedAlacran(Vector2 posicion)
     {
-        if (enemigoRect.Intersects(pared))
-            return true;
+        Rectangle enemigoRect = new Rectangle(
+            (int)posicion.X - _fumAncho / 2,
+            (int)posicion.Y - _fumAlto / 2,
+            _fumAncho,
+            _fumAlto
+        );
+
+        foreach (Rectangle pared in _colisiones)
+        {
+            if (enemigoRect.Intersects(pared))
+                return true;
+        }
+
+        return false;
     }
+    private bool ChocaConAlacran(Vector2 posicionJugador, Vector2 posicionAlacran)
+    {
+        Rectangle jugador = new Rectangle(
+            (int)posicionJugador.X - _fumAncho / 2,
+            (int)posicionJugador.Y - _fumAlto / 2,
+            _fumAncho,
+            _fumAlto
+        );
+        Rectangle alacran = new Rectangle(
+            (int)posicionAlacran.X - _fumAncho / 2,
+            (int)posicionAlacran.Y - _fumAlto / 2,
+            _fumAncho,
+            _fumAlto
+        );
 
-    return false;
-}
-private bool ChocaConAlacran(Vector2 posicionJugador, Vector2 posicionAlacran)
-{
-    Rectangle jugador = new Rectangle(
-        (int)posicionJugador.X - _fumAncho / 2,
-        (int)posicionJugador.Y - _fumAlto / 2,
-        _fumAncho,
-        _fumAlto
-    );
-    Rectangle alacran = new Rectangle(
-        (int)posicionAlacran.X - _fumAncho / 2,
-        (int)posicionAlacran.Y - _fumAlto / 2,
-        _fumAncho,
-        _fumAlto
-    );
-
-    return jugador.Intersects(alacran);
-}
+        return jugador.Intersects(alacran);
+    }
     private void CheckKeyboardInput()
     {
         Vector2 posAnterior = _fum_posicion;
-    // Get a reference to the keyboard inof
-    KeyboardInfo keyboard = Core.Input.Keyboard;
-    isws=false;
-    isad=false;
+        // Get a reference to the keyboard inof
+        KeyboardInfo keyboard = Core.Input.Keyboard;
+        isws = false;
+        isad = false;
 
-    // If the escape key is pressed, return to the title screen.
-    if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Escape))
-    {
-        Core.ChangeScene(new TitleScene());
-    }
+        // If the escape key is pressed, return to the title screen.
+        if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Escape))
+        {
+            Core.ChangeScene(new TitleScene());
+        }
 
-    if (keyboard.IsKeyDown(Keys.W)  )
-    {
-        _fum_posicion.Y = _fum_posicion.Y- 3;
-        isws=true;
-    }
+        if (keyboard.IsKeyDown(Keys.W))
+        {
+            _fum_posicion.Y = _fum_posicion.Y - 3;
+            isws = true;
+        }
         if (keyboard.WasKeyJustPressed(Keys.Up))
         {
             rotar = 0.0f;
             Disparar(-Vector2.UnitY);
         }
 
-    // if the S or Down keys are down, move the slime down on the screen.
-    if (keyboard.IsKeyDown(Keys.S)  )
-    {
-        _fum_posicion.Y = _fum_posicion.Y+ 3;
-        isws=true;
-    }
+        // if the S or Down keys are down, move the slime down on the screen.
+        if (keyboard.IsKeyDown(Keys.S))
+        {
+            _fum_posicion.Y = _fum_posicion.Y + 3;
+            isws = true;
+        }
         if (keyboard.WasKeyJustPressed(Keys.Down))
         {
             rotar = 3.14f;
             Disparar(Vector2.UnitY);
         }
 
-    // If the A or Left keys are down, move the slime left on the screen.
-    if (keyboard.IsKeyDown(Keys.A)  )
-    {
-        _fum_posicion.X = _fum_posicion.X- 3;
-        isad=true;
-    }
+        // If the A or Left keys are down, move the slime left on the screen.
+        if (keyboard.IsKeyDown(Keys.A))
+        {
+            _fum_posicion.X = _fum_posicion.X - 3;
+            isad = true;
+        }
         if (keyboard.WasKeyJustPressed(Keys.Left))
         {
-             rotar = 3.14f * 1.5f;
+            rotar = 3.14f * 1.5f;
             Disparar(-Vector2.UnitX);
         }
 
-    // If the D or Right keys are down, move the slime right on the screen.
-    if (keyboard.IsKeyDown(Keys.D)  )
-    {
-        _fum_posicion.X = _fum_posicion.X+ 3;
-        isad=true;
-    }
+        // If the D or Right keys are down, move the slime right on the screen.
+        if (keyboard.IsKeyDown(Keys.D))
+        {
+            _fum_posicion.X = _fum_posicion.X + 3;
+            isad = true;
+        }
         if (keyboard.WasKeyJustPressed(Keys.Right))
         {
-             rotar = 3.14f * 0.5f;
+            rotar = 3.14f * 0.5f;
             Disparar(Vector2.UnitX);
         }
         if (ChocaConPared(_fum_posicion))
@@ -378,8 +481,8 @@ private bool ChocaConAlacran(Vector2 posicionJugador, Vector2 posicionAlacran)
 
         if (ChocaConPared(_fum_posicion))
             _fum_posicion.X = posAnterior.X;
-}
-public override void Draw(GameTime gameTime)
+    }
+    public override void Draw(GameTime gameTime)
     {
         Core.GraphicsDevice.Clear(Color.CornflowerBlue);
         _fum_origen = new Vector2(_fumigadorSprite.Width / 2.0f, _fumigadorSprite.Height / 2.0f);
@@ -393,19 +496,20 @@ public override void Draw(GameTime gameTime)
         _fumigadorSpritemovimiento.Rotation = rotar;
         _fumigadorSpritemovimiento.Origin = _fum_origen;
         alacranspritemovimento.CenterOrigin();
+        rataSpritemovimiento.CenterOrigin();
 
 
         _piso.Draw(Core.SpriteBatch);
         _paredes.Draw(Core.SpriteBatch);
-        foreach (Vector2 posicionAlacran in _alacranes)
+        rataSpritemovimiento.Draw(Core.SpriteBatch, prueba);
+        foreach (Enemigo alacran in _alacranes)
         {
-            alacranspritemovimento.Draw(Core.SpriteBatch, posicionAlacran);
+            alacranspritemovimento.Draw(Core.SpriteBatch, alacran.Position);
         }
         foreach (Projectile proyectil in _proyectiles)
         {
             Core.SpriteBatch.Draw(_texturaProyectil, ObtenerHitboxProyectil(proyectil.Position), Color.White);
         }
-
         if (isws && (rotar == 3.14f * 1.5f || rotar == 3.14f * 0.5f))
         {
             _fumigadorSpritemovimientolateral.Draw(Core.SpriteBatch, _fum_posicion);
@@ -433,7 +537,7 @@ public override void Draw(GameTime gameTime)
         new Vector2(15, 15),
         Color.Black,
           0f,
-           Vector2.Zero, 2.0f,  
+           Vector2.Zero, 2.0f,
          SpriteEffects.None, 0f
         );
         Core.SpriteBatch.End();
