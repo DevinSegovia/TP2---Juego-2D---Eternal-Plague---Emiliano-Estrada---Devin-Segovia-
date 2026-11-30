@@ -39,10 +39,10 @@ public class GameScene : Scene
         }
     }
     private const int s_tamanoProyectil = 8;
-    private int s_cantidadenemigos = 6, cantOleadas = 0, _fumAncho = 24, _fumAlto = 24, _rataAncho = 29, _rataAlto = 49;
+    private int s_cantidadenemigos = 2, cantOleadas = 0, _fumAncho = 24, _fumAlto = 24, _rataAncho = 29, _rataAlto = 49, _alacranAncho = 28, _alacranAlto = 30;
     private int[,] _posicionesspawnx, _posicionesspawny;
     private static readonly Vector2 s_posicionInicial = new(50, 80);
-    private Vector2 _fum_posicion, _fum_origen, prueba;
+    private Vector2 _fum_posicion, _fum_origen;
     private AnimatedSprite _fumigadorSprite, _fumigadorSpritemovimientolateral, _fumigadorSpritemovimiento, alacranspritemovimento, rataSpritemovimiento;
     private Texture2D _texturaProyectil;
     private float rotar, velocidad = 1.0f;
@@ -75,7 +75,6 @@ public class GameScene : Scene
     public override void Initialize()
     {
         // TODO: Add your initialization logic here
-        prueba = new Vector2(1200, 768);
         _posicionesspawnx = new int[7, 2];
         _posicionesspawny = new int[5, 2];
         _posicionesspawnx[0, 0] = 160;
@@ -116,12 +115,8 @@ public class GameScene : Scene
         _fumigadorSpritemovimientolateral = atlas.CreateAnimatedSprite("fumigador-movimientocostado");
         _fumigadorSpritemovimiento = atlas.CreateAnimatedSprite("fumigador-movimiento");
         _texturaProyectil = new Texture2D(Core.GraphicsDevice, 1, 1);
-        _texturaProyectil.SetData(new[] { Color.OrangeRed });
+        _texturaProyectil.SetData(new[] { Color.Green });
         _fum_posicion = s_posicionInicial;
-
-        // _tilemap = Tilemap.FromFile(Content, "images/tilemap-definition.xml");
-        // _tilemap.Scale = Vector2.One;
-
         _piso = Tilemap.FromFile(Content, "images/tilemap-piso.xml");
         _paredes = Tilemap.FromFile(Content, "images/tilemap-paredes.xml");
 
@@ -143,9 +138,7 @@ public class GameScene : Scene
                 }
             }
         }
-
-        _alacranes.AddRange(GenerarPosicionesAlacranes("alacran"));
-
+        _alacranes.AddRange(GenerarPosicionesAlacranes("alacran", s_cantidadenemigos));
         // TODO: use this.Content to load your game content here
     }
     public override void Update(GameTime gameTime)
@@ -167,32 +160,79 @@ public class GameScene : Scene
             Vector2 movimiento = direccion * _alacranes[i].Velocidad * (float)gameTime.ElapsedGameTime.TotalSeconds * 60f;
 
             Vector2 nuevaPosicion = new(posicionAnterior.X + movimiento.X, posicionAnterior.Y);
-            if (!ChocaConParedAlacran(nuevaPosicion))
+            if (!ChocaConParedEnemigo(nuevaPosicion, _alacranAncho, _alacranAlto))
             {
                 _alacranes[i].Position = nuevaPosicion;
             }
 
             nuevaPosicion = new(_alacranes[i].Position.X, posicionAnterior.Y + movimiento.Y);
-            if (!ChocaConParedAlacran(nuevaPosicion))
+            if (!ChocaConParedEnemigo(nuevaPosicion, _alacranAncho, _alacranAlto))
             {
                 _alacranes[i].Position = nuevaPosicion;
             }
 
-            if (ChocaConAlacran(_fum_posicion, _alacranes[i].Position))
+            if (ChocaConenemigo(_fum_posicion, _alacranes[i].Position))
+            {
+                _fum_posicion = s_posicionInicial;
+                Core.ChangeScene(new GameOverScene());
+            }
+        }
+        for (int i = 0; i < _ratas.Count; i++)
+        {
+            Vector2 direccion = _fum_posicion - _ratas[i].Position;
+            if (direccion != Vector2.Zero)
+            {
+                direccion.Normalize();
+            }
+
+            Vector2 posicionAnterior = _ratas[i].Position;
+            Vector2 movimiento = direccion * _ratas[i].Velocidad * (float)gameTime.ElapsedGameTime.TotalSeconds * 60f;
+
+            Vector2 nuevaPosicion = new(posicionAnterior.X + movimiento.X, posicionAnterior.Y);
+            if (!ChocaConParedEnemigo(nuevaPosicion,_rataAncho,_rataAlto))
+            {
+                _ratas[i].Position = nuevaPosicion;
+            }
+
+            nuevaPosicion = new(_ratas[i].Position.X, posicionAnterior.Y + movimiento.Y);
+            if (!ChocaConParedEnemigo(nuevaPosicion,_rataAncho,_rataAlto))
+            {
+                _ratas[i].Position = nuevaPosicion;
+            }
+
+            if (ChocaConenemigo(_fum_posicion, _ratas[i].Position))
             {
                 _fum_posicion = s_posicionInicial;
                 Core.ChangeScene(new GameOverScene());
             }
         }
 
-        if (_alacranes.Count == 0)
+        if (_alacranes.Count == 0 && _ratas.Count == 0)
         {
-            _alacranes.AddRange(GenerarPosicionesAlacranes("alacran"));
+            int cantalacranes= s_cantidadenemigos-new Random().Next(1, s_cantidadenemigos+1);
+            int cantidadrestante = s_cantidadenemigos-cantalacranes;
+            int cantRatas = cantidadrestante-new Random().Next(1, cantidadrestante+1);
+            if(cantOleadas > 5)
+            {
+                if(cantOleadas > 10)
+                {
+                    cantidadrestante = s_cantidadenemigos-cantRatas;
+                    _alacranes.AddRange(GenerarPosicionesAlacranes("alacran", cantalacranes));
+                    _ratas.AddRange(GenerarPosicionesAlacranes("rata", cantRatas));
+                }
+            _alacranes.AddRange(GenerarPosicionesAlacranes("alacran", cantalacranes));  
+            _ratas.AddRange(GenerarPosicionesAlacranes("rata", cantidadrestante));  
+            }
+            else
+            {
+            _alacranes.AddRange(GenerarPosicionesAlacranes("alacran", s_cantidadenemigos));
             if (cantOleadas < 5)
             {
                 velocidad += 0.2f;
             }
+            }
             cantOleadas++;
+            s_cantidadenemigos =s_cantidadenemigos + cantOleadas;   
         }
         rataSpritemovimiento.Update(gameTime);
         alacranspritemovimento.Update(gameTime);
@@ -219,10 +259,10 @@ public class GameScene : Scene
     private Rectangle ObtenerHitboxAlacran(Vector2 posicion)
     {
         return new Rectangle(
-            (int)posicion.X - _fumAncho / 2,
-            (int)posicion.Y - _fumAlto / 2,
-            _fumAncho,
-            _fumAlto
+            (int)posicion.X - _alacranAncho / 2,
+            (int)posicion.Y - _alacranAlto / 2,
+            _alacranAncho,
+            _alacranAlto
         );
     }
     private Rectangle ObtenerHitboxRata(Vector2 posicion)
@@ -252,14 +292,22 @@ public class GameScene : Scene
             }
 
             bool impacto = false;
-            for (int j = _alacranes.Count - 1; j >= 0; j--)
+            for(int j = _ratas.Count - 1; j >= 0; j--)
             {
-                /*if(hitboxProyectil.Intersects(ObtenerHitboxRata(_alacranes[j])))
+                if(hitboxProyectil.Intersects(ObtenerHitboxRata(_ratas[j].Position)))
                 {
-
+                    _ratas[j].Vida--;
+                    if(_ratas[j].Vida <= 0){
+                    _ratas.RemoveAt(j);
                     impacto = true;
                     break;
-                }*/
+                    }
+                    impacto = true;
+                    break;
+                }
+            }
+            for (int j = _alacranes.Count - 1; j >= 0; j--)
+            {
                 if (hitboxProyectil.Intersects(ObtenerHitboxAlacran(_alacranes[j].Position)))
                 {
                     _alacranes.RemoveAt(j);
@@ -274,12 +322,14 @@ public class GameScene : Scene
             }
         }
     }
-    private List<Enemigo> GenerarPosicionesAlacranes(string tipoEnemigo)
+    private List<Enemigo> GenerarPosicionesAlacranes(string tipoEnemigo, int cantidad)
     {
         List<Enemigo> enemigo = new();
+        int contador = 0;
 
         if (tipoEnemigo == "alacran")
         {
+           
             for (int i = 0; i < s_cantidadenemigos; i++)
             {
                 int maxX = _posicionesspawnx[i, 1] - 28;
@@ -310,7 +360,15 @@ public class GameScene : Scene
                     }
                     enemigo.Add(new Enemigo(new Vector2(x, y), 1, velocidad));
                 }
-
+                if(s_cantidadenemigos > 7 && i == 6)
+                {
+                    i=0;
+                }
+                contador++;
+                if(contador == cantidad)
+                {
+                    break;
+                }
             }
         }
         else if (tipoEnemigo == "rata")
@@ -345,36 +403,25 @@ public class GameScene : Scene
                     }
                     enemigo.Add(new Enemigo(new Vector2(x, y), 3, velocidad));
                 }
+                if(s_cantidadenemigos > 7 && i == 6)
+                {
+                    i=0;
+                }
+                contador++;
+                if(contador == cantidad)
+                {
+                    break;
+                }
 
             }
         }
-        /*for (int i = enemigo.Count - 1; i > 0; i--)
-        {
-            int indiceAleatorio = Random.Shared.Next(i + 1);
-            (enemigo[i], enemigo[indiceAleatorio]) =
-                (enemigo[indiceAleatorio], enemigo[i]);
-        } */
-
         List<Enemigo> posicionesElegidas = new();
         foreach (Enemigo enemigos in enemigo)
         {
-            bool demasiadoCerca = false;
-            foreach (Enemigo elegido in posicionesElegidas)
+            posicionesElegidas.Add(enemigos);
+            if (posicionesElegidas.Count == cantidad)
             {
-                if (Vector2.Distance(enemigos.Position, elegido.Position) < 32)
-                {
-                    demasiadoCerca = true;
-                    break;
-                }
-            }
-
-            if (!demasiadoCerca)
-            {
-                posicionesElegidas.Add(enemigos);
-                if (posicionesElegidas.Count == s_cantidadenemigos)
-                {
-                    return posicionesElegidas;
-                }
+                return posicionesElegidas;
             }
         }
 
@@ -382,13 +429,13 @@ public class GameScene : Scene
             $"No hay suficientes posiciones libres para colocar {s_cantidadenemigos} enemigos."
         );
     }
-    private bool ChocaConParedAlacran(Vector2 posicion)
+    private bool ChocaConParedEnemigo(Vector2 posicion, int ancho , int alto )
     {
         Rectangle enemigoRect = new Rectangle(
-            (int)posicion.X - _fumAncho / 2,
-            (int)posicion.Y - _fumAlto / 2,
-            _fumAncho,
-            _fumAlto
+            (int)posicion.X - ancho / 2,
+            (int)posicion.Y - alto / 2,
+            ancho,
+            alto
         );
 
         foreach (Rectangle pared in _colisiones)
@@ -399,7 +446,7 @@ public class GameScene : Scene
 
         return false;
     }
-    private bool ChocaConAlacran(Vector2 posicionJugador, Vector2 posicionAlacran)
+    private bool ChocaConenemigo(Vector2 posicionJugador, Vector2 posicionEnemigo)
     {
         Rectangle jugador = new Rectangle(
             (int)posicionJugador.X - _fumAncho / 2,
@@ -407,24 +454,22 @@ public class GameScene : Scene
             _fumAncho,
             _fumAlto
         );
-        Rectangle alacran = new Rectangle(
-            (int)posicionAlacran.X - _fumAncho / 2,
-            (int)posicionAlacran.Y - _fumAlto / 2,
+        Rectangle enemigo = new Rectangle(
+            (int)posicionEnemigo.X - _fumAncho / 2,
+            (int)posicionEnemigo.Y - _fumAlto / 2,
             _fumAncho,
             _fumAlto
         );
 
-        return jugador.Intersects(alacran);
+        return jugador.Intersects(enemigo);
     }
     private void CheckKeyboardInput()
     {
         Vector2 posAnterior = _fum_posicion;
-        // Get a reference to the keyboard inof
         KeyboardInfo keyboard = Core.Input.Keyboard;
         isws = false;
         isad = false;
 
-        // If the escape key is pressed, return to the title screen.
         if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Escape))
         {
             Core.ChangeScene(new TitleScene());
@@ -440,8 +485,6 @@ public class GameScene : Scene
             rotar = 0.0f;
             Disparar(-Vector2.UnitY);
         }
-
-        // if the S or Down keys are down, move the slime down on the screen.
         if (keyboard.IsKeyDown(Keys.S))
         {
             _fum_posicion.Y = _fum_posicion.Y + 3;
@@ -452,8 +495,6 @@ public class GameScene : Scene
             rotar = 3.14f;
             Disparar(Vector2.UnitY);
         }
-
-        // If the A or Left keys are down, move the slime left on the screen.
         if (keyboard.IsKeyDown(Keys.A))
         {
             _fum_posicion.X = _fum_posicion.X - 3;
@@ -464,8 +505,6 @@ public class GameScene : Scene
             rotar = 3.14f * 1.5f;
             Disparar(-Vector2.UnitX);
         }
-
-        // If the D or Right keys are down, move the slime right on the screen.
         if (keyboard.IsKeyDown(Keys.D))
         {
             _fum_posicion.X = _fum_posicion.X + 3;
@@ -476,10 +515,10 @@ public class GameScene : Scene
             rotar = 3.14f * 0.5f;
             Disparar(Vector2.UnitX);
         }
-        if (ChocaConPared(_fum_posicion))
+        if (ChocaConParedEnemigo(_fum_posicion, _fumAncho, _fumAlto))
             _fum_posicion.Y = posAnterior.Y;
 
-        if (ChocaConPared(_fum_posicion))
+        if (ChocaConParedEnemigo(_fum_posicion, _fumAncho, _fumAlto))
             _fum_posicion.X = posAnterior.X;
     }
     public override void Draw(GameTime gameTime)
@@ -498,13 +537,15 @@ public class GameScene : Scene
         alacranspritemovimento.CenterOrigin();
         rataSpritemovimiento.CenterOrigin();
 
-
         _piso.Draw(Core.SpriteBatch);
         _paredes.Draw(Core.SpriteBatch);
-        rataSpritemovimiento.Draw(Core.SpriteBatch, prueba);
         foreach (Enemigo alacran in _alacranes)
         {
             alacranspritemovimento.Draw(Core.SpriteBatch, alacran.Position);
+        }
+        foreach (Enemigo rata in _ratas)
+        {
+            rataSpritemovimiento.Draw(Core.SpriteBatch, rata.Position);
         }
         foreach (Projectile proyectil in _proyectiles)
         {
@@ -530,7 +571,6 @@ public class GameScene : Scene
         {
             _fumigadorSprite.Draw(Core.SpriteBatch, _fum_posicion);
         }
-
         Core.SpriteBatch.DrawString(
         font,
         "Casa de Prueba",
@@ -541,11 +581,8 @@ public class GameScene : Scene
          SpriteEffects.None, 0f
         );
         Core.SpriteBatch.End();
-
         base.Draw(gameTime);
-
     }
-
     protected override void Dispose(bool disposing)
     {
         if (disposing)
