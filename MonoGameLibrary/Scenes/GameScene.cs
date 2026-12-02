@@ -29,17 +29,22 @@ public class GameScene : Scene
     public class Enemigo
     {
         public Vector2 Position { get; set; }
+        public Vector2 Destino {get;set;}
         public int Vida { get; set; }
         public float Velocidad { get; set; }
-        public Enemigo(Vector2 position, int vida, float velocidad)
-        {
+        public bool Perseguido { get; set; }
+        public int Sector { get; set; }
+        public Enemigo(Vector2 position, int vida, float velocidad,bool perseguido,Vector2 destino, int sector){
             Position = position;
             Vida = vida;
             Velocidad = velocidad;
+            Perseguido = perseguido;
+            Destino=destino;
+            Sector = sector;
         }
     }
     private const int s_tamanoProyectil = 8;
-    private int s_cantidadenemigos = 2, cantOleadas = 0, _fumAncho = 24, _fumAlto = 24, _rataAncho = 29, _rataAlto = 49, _alacranAncho = 28, _alacranAlto = 30;
+    private int s_cantidadenemigos = 2, cantOleadas = 5, _fumAncho = 24, _fumAlto = 24, _rataAncho = 29, _rataAlto = 49, _alacranAncho = 28, _alacranAlto = 30,contador = 0,tiempo=0,primera=0;
     private int[,] _posicionesspawnx, _posicionesspawny;
     private static readonly Vector2 s_posicionInicial = new(50, 80);
     private Vector2 _fum_posicion, _fum_origen;
@@ -138,16 +143,38 @@ public class GameScene : Scene
                 }
             }
         }
-        _alacranes.AddRange(GenerarPosicionesAlacranes("alacran", s_cantidadenemigos));
+        _ratas.AddRange(GenerarPosiciones("rata", s_cantidadenemigos));
         // TODO: use this.Content to load your game content here
     }
     public override void Update(GameTime gameTime)
     {
+        
         CheckKeyboardInput();
         _fumigadorSprite.Update(gameTime);
         _fumigadorSpritemovimientolateral.Update(gameTime);
         _fumigadorSpritemovimiento.Update(gameTime);
         ActualizarProyectiles(gameTime);
+        foreach (Enemigo raton in _ratas)
+        {
+            for(int i=0;i<7;i++)
+            {
+                 if (i < 2){
+                if ((_posicionesspawnx[i,0]<_fum_posicion.X && _posicionesspawnx[i,1]>_fum_posicion.X && _posicionesspawny[0,0]<_fum_posicion.Y && _posicionesspawny[0,1]>_fum_posicion.Y)&&(_posicionesspawnx[i,0]<raton.Position.X&& _posicionesspawnx[i,1]>raton.Position.X && _posicionesspawny[0,0]<raton.Position.Y && _posicionesspawny[0,1]>raton.Position.Y))
+                {
+                    raton.Perseguido = true;
+                    break;
+                }
+                 }
+                else
+                {
+                    if ((_posicionesspawnx[i,0]<_fum_posicion.X && _posicionesspawnx[i,1]>_fum_posicion.X && _posicionesspawny[i-2,0]<_fum_posicion.Y && _posicionesspawny[i-2,1]>_fum_posicion.Y)&&(_posicionesspawnx[i,0]<raton.Position.X&& _posicionesspawnx[i,1]>raton.Position.X && _posicionesspawny[i-2,0]<raton.Position.Y && _posicionesspawny[i-2,1]>raton.Position.Y))
+                    {
+                        raton.Perseguido = true;
+                        break;
+                    }
+                }
+            }
+        }
         for (int i = 0; i < _alacranes.Count; i++)
         {
             Vector2 direccion = _fum_posicion - _alacranes[i].Position;
@@ -178,13 +205,13 @@ public class GameScene : Scene
             }
         }
         for (int i = 0; i < _ratas.Count; i++)
-        {
+        {   
             Vector2 direccion = _fum_posicion - _ratas[i].Position;
             if (direccion != Vector2.Zero)
             {
                 direccion.Normalize();
             }
-
+            if(_ratas[i].Perseguido==true){
             Vector2 posicionAnterior = _ratas[i].Position;
             Vector2 movimiento = direccion * _ratas[i].Velocidad * (float)gameTime.ElapsedGameTime.TotalSeconds * 60f;
 
@@ -205,34 +232,96 @@ public class GameScene : Scene
                 _fum_posicion = s_posicionInicial;
                 Core.ChangeScene(new GameOverScene());
             }
-        }
-
-        if (_alacranes.Count == 0 && _ratas.Count == 0)
-        {
-            int cantalacranes= s_cantidadenemigos-new Random().Next(1, s_cantidadenemigos+1);
-            int cantidadrestante = s_cantidadenemigos-cantalacranes;
-            int cantRatas = cantidadrestante-new Random().Next(1, cantidadrestante+1);
-            if(cantOleadas > 5)
-            {
-                if(cantOleadas > 10)
-                {
-                    cantidadrestante = s_cantidadenemigos-cantRatas;
-                    _alacranes.AddRange(GenerarPosicionesAlacranes("alacran", cantalacranes));
-                    _ratas.AddRange(GenerarPosicionesAlacranes("rata", cantRatas));
-                }
-            _alacranes.AddRange(GenerarPosicionesAlacranes("alacran", cantalacranes));  
-            _ratas.AddRange(GenerarPosicionesAlacranes("rata", cantidadrestante));  
             }
             else
             {
-            _alacranes.AddRange(GenerarPosicionesAlacranes("alacran", s_cantidadenemigos));
-            if (cantOleadas < 5)
+                if(_ratas[i].Destino==new Vector2(0, 0) || _ratas[i].Position == _ratas[i].Destino)
+                {
+                    tiempo+= gameTime.ElapsedGameTime.Milliseconds;
+                    if(tiempo>1000||primera==0)
+                    {
+                    Vector2 caminar;
+                 if(_ratas[i].Sector==0)
+                {
+                     caminar=new Vector2(new Random().Next(_posicionesspawnx[0,0]+15,_posicionesspawnx[0,1]-14+1),new Random().Next(_posicionesspawny[0,0]+15,_posicionesspawny[0,1]-20));
+                     _ratas[i].Destino=caminar;
+                        if (i > 7)
+                        {
+                         contador++;   
+                        }
+                }   
+                else if (_ratas[i].Sector==1)
+                {
+                caminar=new Vector2(new Random().Next(_posicionesspawnx[1,0]+15,_posicionesspawnx[1,1]-14+1),new Random().Next(_posicionesspawny[0,0]+15,_posicionesspawny[0,1]-20));
+                     _ratas[i].Destino=caminar;        
+                }
+                else if (_ratas[i].Sector==2)
+                {
+                    caminar=new Vector2(new Random().Next(_posicionesspawnx[2,0]+15,_posicionesspawnx[2,1]-14+1),new Random().Next(_posicionesspawny[0,0]+15,_posicionesspawny[0,1]-20));
+                     _ratas[i].Destino=caminar;
+                }
+                else if (_ratas[i].Sector==3)
+                {
+                    caminar=new Vector2(new Random().Next(_posicionesspawnx[3,0]+15,_posicionesspawnx[3,1]-14+1),new Random().Next(_posicionesspawny[1,0]+15,_posicionesspawny[1,1]-20));
+                     _ratas[i].Destino=caminar;
+                }
+                else if (_ratas[i].Sector==4)
+                {
+                    caminar=new Vector2(new Random().Next(_posicionesspawnx[4,0]+15,_posicionesspawnx[4,1]-14+1),new Random().Next(_posicionesspawny[2,0]+15,_posicionesspawny[2,1]-20));
+                     _ratas[i].Destino=caminar;
+                }
+                else if (_ratas[i].Sector==5)
+                {
+                    caminar=new Vector2(new Random().Next(_posicionesspawnx[5,0]+15,_posicionesspawnx[5,1]-14+1),new Random().Next(_posicionesspawny[3,0]+15,_posicionesspawny[3,1]-20));
+                     _ratas[i].Destino=caminar;
+                }
+                else if (_ratas[i].Sector==6)
+                {
+                    caminar=new Vector2(new Random().Next(_posicionesspawnx[6,0]+15,_posicionesspawnx[6,1]-14+1),new Random().Next(_posicionesspawny[4,0]+15,_posicionesspawny[4,1]-20));
+                     _ratas[i].Destino=caminar;
+                }
+                tiempo=0;}
+                }
+                if(_ratas[i].Destino.X>_ratas[i].Position.X)
+                {
+                    _ratas[i].Position=new Vector2(_ratas[i].Velocidad + _ratas[i].Position.X, _ratas[i].Position.Y);
+                }
+                else if(_ratas[i].Destino.X<_ratas[i].Position.X)
+                {
+                    _ratas[i].Position=new Vector2(_ratas[i].Position.X - _ratas[i].Velocidad , _ratas[i].Position.Y);
+                }
+                if(_ratas[i].Destino.Y>_ratas[i].Position.Y)
+                {
+                    _ratas[i].Position=new Vector2(_ratas[i].Position.X, _ratas[i].Velocidad +_ratas[i].Position.Y);
+                }
+                else if(_ratas[i].Destino.Y<_ratas[i].Position.Y)
+                {
+                    _ratas[i].Position=new Vector2(_ratas[i].Position.X, _ratas[i].Position.Y - _ratas[i].Velocidad );
+                }   
+            }
+        }
+        primera++;
+        if (_alacranes.Count == 0 && _ratas.Count == 0)
+        {
+            int cantidadAlacranes;
+            int cantidadRatas;
+            if (cantOleadas >= 5)
             {
+                cantidadAlacranes = Random.Shared.Next(0, s_cantidadenemigos + 1);
+                cantidadRatas = s_cantidadenemigos - cantidadAlacranes;
+            }
+            else
+            {
+                cantidadAlacranes = s_cantidadenemigos;
+                cantidadRatas = 0;
                 velocidad += 0.2f;
             }
-            }
+
+            _alacranes.AddRange(GenerarPosiciones("alacran", cantidadAlacranes));
+            _ratas.AddRange(GenerarPosiciones("rata", cantidadRatas));
+            primera = 0;
             cantOleadas++;
-            s_cantidadenemigos =s_cantidadenemigos + cantOleadas;   
+            s_cantidadenemigos += cantOleadas;
         }
         rataSpritemovimiento.Update(gameTime);
         alacranspritemovimento.Update(gameTime);
@@ -297,6 +386,9 @@ public class GameScene : Scene
                 if(hitboxProyectil.Intersects(ObtenerHitboxRata(_ratas[j].Position)))
                 {
                     _ratas[j].Vida--;
+                    if(_ratas[j].Perseguido==false){
+                        _ratas[j].Perseguido=true;
+                    }
                     if(_ratas[j].Vida <= 0){
                     _ratas.RemoveAt(j);
                     impacto = true;
@@ -322,112 +414,68 @@ public class GameScene : Scene
             }
         }
     }
-    private List<Enemigo> GenerarPosicionesAlacranes(string tipoEnemigo, int cantidad)
+    private List<Enemigo> GenerarPosiciones(string tipoEnemigo, int cantidad)
     {
-        List<Enemigo> enemigo = new();
-        int contador = 0;
-
+        if (cantidad < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(cantidad));
+        }
+        int ancho=0,alto=0,vida=0;
+        bool perseguido=false;
         if (tipoEnemigo == "alacran")
         {
-           
-            for (int i = 0; i < s_cantidadenemigos; i++)
-            {
-                int maxX = _posicionesspawnx[i, 1] - 28;
-                int minX = _posicionesspawnx[i, 0] + 28;
-                if (i < 2)
-                {
-                    int maxY = _posicionesspawny[0, 1] - 28;
-                    int minY = _posicionesspawny[0, 0] + 28;
-                    int x = Random.Shared.Next(minX, maxX + 1);
-                    int y = Random.Shared.Next(minY, maxY + 1);
-                    if (Vector2.Distance(new Vector2(x, y), _fum_posicion) < 96)
-                    {
-                        i--;
-                        continue;
-                    }
-                    enemigo.Add(new Enemigo(new Vector2(x, y), 1, velocidad));
-                }
-                else
-                {
-                    int maxY = _posicionesspawny[i-2, 1] - 28;
-                    int minY = _posicionesspawny[i-2, 0] + 28;
-                    int x = Random.Shared.Next(minX, maxX + 1);
-                    int y = Random.Shared.Next(minY, maxY + 1);
-                    if (Vector2.Distance(new Vector2(x, y), _fum_posicion) < 96)
-                    {
-                        i--;
-                        continue;
-                    }
-                    enemigo.Add(new Enemigo(new Vector2(x, y), 1, velocidad));
-                }
-                if(s_cantidadenemigos > 7 && i == 6)
-                {
-                    i=0;
-                }
-                contador++;
-                if(contador == cantidad)
-                {
-                    break;
-                }
-            }
+                ancho = _alacranAncho;
+                alto = _alacranAlto;
+                vida = 1;
+                perseguido = true;
         }
-        else if (tipoEnemigo == "rata")
+        if (tipoEnemigo == "rata")
         {
-            for (int i = 0; i < s_cantidadenemigos; i++)
+             ancho = _rataAncho;
+             alto = _rataAlto;
+             vida = 3;
+             perseguido = false;
+        }
+        List<Enemigo> enemigos = new(cantidad);
+        for (int i = 0; i < cantidad; i++)
+        {
+            bool encontrado = false;
+            for (int intento = 0; intento < 10 && !encontrado; intento++)
             {
-                int maxX = _posicionesspawnx[i, 1] - 29;
-                int minX = _posicionesspawnx[i, 0] + 29;
-                if (i < 2)
+                int sector = Random.Shared.Next(0, 7);
+                int fila = sector < 3 ? 0 : sector - 2;
+                int minX = _posicionesspawnx[sector, 0] + ancho / 2;
+                int maxX = _posicionesspawnx[sector, 1] - ancho / 2;
+                int minY = _posicionesspawny[fila, 0] + alto / 2;
+                int maxY = _posicionesspawny[fila, 1] - alto / 2;
+                Vector2 posicion = new(
+                    Random.Shared.Next(minX, maxX + 1),
+                    Random.Shared.Next(minY, maxY + 1));
+
+                if (Vector2.Distance(posicion, _fum_posicion) < 96 ||
+                    ChocaConParedEnemigo(posicion, ancho, alto))
                 {
-                    int maxY = _posicionesspawny[0, 1] - 49;
-                    int minY = _posicionesspawny[0, 0] + 49;
-                    int x = Random.Shared.Next(minX, maxX + 1);
-                    int y = Random.Shared.Next(minY, maxY + 1);
-                    if (Vector2.Distance(new Vector2(x, y), _fum_posicion) < 96)
-                    {
-                        i--;
-                        continue;
-                    }
-                    enemigo.Add(new Enemigo(new Vector2(x, y), 3, velocidad));
-                }
-                else
-                {
-                    int maxY = _posicionesspawny[i-2, 1] - 49;
-                    int minY = _posicionesspawny[i-2, 0] + 49;
-                    int x = Random.Shared.Next(minX, maxX + 1);
-                    int y = Random.Shared.Next(minY, maxY + 1);
-                    if (Vector2.Distance(new Vector2(x, y), _fum_posicion) < 96)
-                    {
-                        i--;
-                        continue;
-                    }
-                    enemigo.Add(new Enemigo(new Vector2(x, y), 3, velocidad));
-                }
-                if(s_cantidadenemigos > 7 && i == 6)
-                {
-                    i=0;
-                }
-                contador++;
-                if(contador == cantidad)
-                {
-                    break;
+                    continue;
                 }
 
+                enemigos.Add(new Enemigo(
+                    posicion,
+                    vida,
+                    velocidad,
+                    perseguido,
+                    Vector2.Zero,
+                    sector));
+                encontrado = true;
             }
-        }
-        List<Enemigo> posicionesElegidas = new();
-        foreach (Enemigo enemigos in enemigo)
-        {
-            posicionesElegidas.Add(enemigos);
-            if (posicionesElegidas.Count == cantidad)
+
+            if (!encontrado)
             {
-                return posicionesElegidas;
+                throw new InvalidOperationException(
+                    $"No valid spawn position found for enemy {i + 1} of {cantidad}.");
             }
         }
 
-        throw new InvalidOperationException(
-            $"No hay suficientes posiciones libres para colocar {s_cantidadenemigos} enemigos."
-        );
+        return enemigos;
     }
     private bool ChocaConParedEnemigo(Vector2 posicion, int ancho , int alto )
     {
