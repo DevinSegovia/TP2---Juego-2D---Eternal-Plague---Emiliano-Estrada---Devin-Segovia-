@@ -2,9 +2,9 @@
 <TextureAtlas>
     <Texture>images/Alacran_mini_caminando</Texture>
     <Regions>
-        <Region name="alacran-1" x="16" y="14" width="28" height="29" />
-        <Region name="alacran-2" x="80" y="14" width="28" height="29" />
-        <Region name="alacran-3" x="16" y="78" width="28" height="29" />
+        <Region name="alacran-1" x="16" y="14" width="28" height="30" />
+        <Region name="alacran-2" x="80" y="14" width="28" height="30" />
+        <Region name="alacran-3" x="16" y="78" width="28" height="30" />
     </Regions>
     <Animations>
         <Animation name="alacran-quieto" delay="200">

@@ -3,7 +3,7 @@
   <SourceFile>c:/Users/laugt/Desktop/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/audio/ui.wav</SourceFile>
   <SourceTime>2026-11-23T21:49:51.7405622-03:00</SourceTime>
   <DestFile>c:/Users/laugt/Desktop/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/bin/DesktopGL/Content/audio/ui.xnb</DestFile>
-  <DestTime>2026-11-30T03:21:45.2458426-03:00</DestTime>
+  <DestTime>2026-12-03T00:34:11.3847083-03:00</DestTime>
   <Importer>WavImporter</Importer>
   <ImporterTime>2026-08-14T18:50:10-03:00</ImporterTime>
   <Processor>SoundEffectProcessor</Processor>
