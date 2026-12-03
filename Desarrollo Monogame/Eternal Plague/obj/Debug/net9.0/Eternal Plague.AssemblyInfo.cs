@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Eternal Plague")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+52e0ea5a3c21077554e6939fe3b0eef4d664ab38")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8af86f91b1929d1669dd012cf16288989eac576d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Eternal Plague")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Eternal Plague")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
