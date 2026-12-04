@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>c:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/images/serpiente.png</SourceFile>
+  <SourceFile>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/images/serpiente.png</SourceFile>
   <SourceTime>2026-11-06T00:40:23.6972133-03:00</SourceTime>
-  <DestFile>c:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/bin/DesktopGL/Content/images/serpiente.xnb</DestFile>
-  <DestTime>2026-11-25T12:16:08.0885836-03:00</DestTime>
+  <DestFile>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/bin/DesktopGL/Content/images/serpiente.xnb</DestFile>
+  <DestTime>2026-12-04T04:31:28.6847489-03:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2026-08-14T18:50:10-03:00</ImporterTime>
   <Processor>TextureProcessor</Processor>

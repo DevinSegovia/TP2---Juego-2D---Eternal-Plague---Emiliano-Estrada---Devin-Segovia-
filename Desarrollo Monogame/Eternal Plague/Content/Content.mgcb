@@ -33,6 +33,9 @@
 /processorParam:Version=3.8.5.1
 /build:images/Alacran_mini_caminando.png
 
+#begin images/Atlarata-definition.xml
+/copy:images/Atlarata-definition.xml
+
 #begin images/Atlasalacran-definition.xml
 /copy:images/Atlasalacran-definition.xml
 
@@ -90,6 +93,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:images/PisoPared.png
+
+#begin images/rata.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:images/rata.png
 
 #begin images/serpiente.png
 /importer:TextureImporter

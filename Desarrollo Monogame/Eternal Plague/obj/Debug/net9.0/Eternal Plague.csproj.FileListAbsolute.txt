@@ -310,3 +310,5 @@ c:\Users\ASUS\documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Dev
 c:\Users\ASUS\documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\TextCopy.dll
 c:\Users\ASUS\Documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\PausaInterfaz.xnb
 c:\Users\ASUS\Documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\ContenidoMenu.xnb
+C:\Users\ASUS\Documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\Atlarata-definition.xml
+C:\Users\ASUS\Documents\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\Desarrollo Monogame\Eternal Plague\bin\Debug\net9.0\Content\images\rata.xnb

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas>
+    <Texture>images/rata</Texture>
+    <Regions>
+        <Region name="rata-1" x="21" y="15" width="29" height="49" />
+        <Region name="rata-2" x="85" y="15" width="29" height="49" />
+        <Region name="rata-3" x="21" y="80" width="29" height="49" />
+        <Region name="rata-4" x="84" y="80" width="29" height="49" />
+    </Regions>
+    <Animations>
+        <Animation name="rata-quieto" delay="200">
+            <Frame region="rata-1" />
+        </Animation>
+        <Animation name="rata-movimiento" delay="400">
+            <Frame region="rata-2" />
+            <Frame region="rata-3" />
+            <Frame region="rata-4" />
+        </Animation>
+    </Animations>
+</TextureAtlas>
