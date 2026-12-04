@@ -4,8 +4,12 @@
   <Platform>DesktopGL</Platform>
   <Config />
   <SourceFiles>
+    <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/../../../../../Downloads/BotonesInicio.png</File>
+    <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/../../../../../Downloads/InicioInterfaz.png</File>
     <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/audio/ui.wav</File>
     <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/images/Alacran_mini_caminando.png</File>
+    <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/images/BotonesInicio.png</File>
+    <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/images/BotonesInicioSelect.png</File>
     <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/images/ContenidoMenu.png</File>
     <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/images/fumigador.png</File>
     <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/images/PausaInterfaz.png</File>
@@ -14,6 +18,10 @@
     <File>C:/Users/ASUS/Documents/TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-/Desarrollo Monogame/Eternal Plague/Content/images/serpiente.png</File>
   </SourceFiles>
   <DestFiles>
+    <File>images/BotonesInicio.png</File>
+    <File>images/InicioInterfaz.png</File>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

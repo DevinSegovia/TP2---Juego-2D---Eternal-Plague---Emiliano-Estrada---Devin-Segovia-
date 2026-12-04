@@ -1,8 +1,11 @@
 using System;
+using Gum.DataTypes;
+using Gum.Forms.Controls;
+using Gum.Wireframe;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
+using MonoGameGum;
+using EternalPlague.UI;
 using MonoGameLibrary;
 using MonoGameLibrary.Scenes;
 
@@ -10,95 +13,91 @@ namespace EternalPlague.Scenes;
 
 public class TitleScene : Scene
 {
-private const string Eternal_TEXT = "Eternal";
-private const string Plague_TEXT = "Plague";
-private const string PRESS_ENTER_TEXT = "Presione 'Enter' para comenzar";
-private SpriteFont _font;
-private Vector2 _dungeonTextPos;
+    private Texture2D _fondo;
+    private Panel _titlePanel;
+    private MenuButton _jugarButton;
 
-private Vector2 _dungeonTextOrigin;
+    private static readonly Rectangle FondoVisible = new(0, 15, 320, 208);
 
-private Vector2 _slimeTextPos;
+    private static readonly Rectangle SliceJugar = new(0, 0, 95, 39);
+    private static readonly Rectangle SliceSalir = new(0, 44, 95, 34);
 
-// The origin to set for the slime text.
-private Vector2 _slimeTextOrigin;
+    private const float BotonesX = 160f;
+    private const float BotonesY = 77f;
 
-// The position to draw the press enter text at.
-private Vector2 _pressEnterPos;
+    private Texture2D _botonesNormal;
+    private Texture2D _botonesSeleccion;
 
-// The origin to set for the press enter text when drawing it.
-private Vector2 _pressEnterOrigin;
+    public override void Initialize()
+    {
+        base.Initialize();
+        Core.ExitOnEscape = true;
+        InitializeUI();
+    }
 
-
-
-public override void Initialize()
-{
-    // LoadContent is called during base.Initialize().
-    base.Initialize();
-
-    // While on the title screen, we can enable exit on escape so the player
-    // can close the game by pressing the escape key.
-    Core.ExitOnEscape = true;
-
-    // Set the position and origin for the Dungeon text.
-    Vector2 size = _font.MeasureString(Eternal_TEXT);
-    _dungeonTextPos = new Vector2(640, 100);
-    _dungeonTextOrigin = size * 0.5f;
-
-    // Set the position and origin for the Slime text.
-    size = _font.MeasureString(Plague_TEXT);
-    _slimeTextPos = new Vector2(640, 150);
-    _slimeTextOrigin = size * 0.5f;
-
-    // Set the position and origin for the press enter text.
-    size = _font.MeasureString(PRESS_ENTER_TEXT);
-    _pressEnterPos = new Vector2(640, 520);
-    _pressEnterOrigin = size * 0.5f;
-    
-}
     public override void LoadContent()
     {
-         _font = Content.Load<SpriteFont>("Font/FontPrincipal");
+        _fondo = Content.Load<Texture2D>("images/InicioInterfaz");
+        _botonesNormal = Content.Load<Texture2D>("images/BotonesInicio");
+        _botonesSeleccion = Content.Load<Texture2D>("images/BotonesInicioSelect");
     }
-    public override void Update(GameTime gameTime)
-{
-    // If the user presses enter, switch to the game scene.
-    if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Enter))
+
+    private void InitializeUI()
+    {
+        GumService.Default.Root.Children.Clear();
+
+        _titlePanel = new Panel();
+        _titlePanel.Dock(Dock.Fill);
+        _titlePanel.AddToRoot();
+
+        _jugarButton = CrearBoton(SliceJugar, HandleJugarClicked);
+        CrearBoton(SliceSalir, HandleSalirClicked);
+
+        _jugarButton.IsFocused = true;
+    }
+
+    private MenuButton CrearBoton(Rectangle slice, EventHandler onClick)
+    {
+
+        MenuButton boton = new MenuButton(_botonesSeleccion, _botonesNormal, slice);
+
+        boton.X = BotonesX;
+        boton.Y = BotonesY + slice.Top; // conserva la separación entre las dos cajas
+        boton.Click += onClick;
+        _titlePanel.AddChild(boton);
+        return boton;
+    }
+
+    private void HandleJugarClicked(object sender, EventArgs e)
     {
         Core.ChangeScene(new GameScene());
     }
-}
-public override void Draw(GameTime gameTime)
-{
-    Core.GraphicsDevice.Clear(new Color(32, 40, 78, 255));
 
-    // Begin the sprite batch to prepare for rendering.
-    Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
+    private void HandleSalirClicked(object sender, EventArgs e)
+    {
+        Core.Instance.Exit();
+    }
 
-    // The color to use for the drop shadow text.
-    Color dropShadowColor = Color.Black * 0.5f;
+    public override void Update(GameTime gameTime)
+    {
+        GumService.Default.Update(gameTime);
+    }
 
-    // Draw the Dungeon text slightly offset from it is original position and
-    // with a transparent color to give it a drop shadow.
-    Core.SpriteBatch.DrawString(_font, Eternal_TEXT, _dungeonTextPos + new Vector2(10, 10), dropShadowColor, 0.0f, _dungeonTextOrigin, 2.0f, SpriteEffects.None, 1.0f);
+    public override void Draw(GameTime gameTime)
+    {
+        Core.GraphicsDevice.Clear(Color.Black);
 
-    // Draw the Dungeon text on top of that at its original position.
-    Core.SpriteBatch.DrawString(_font, Eternal_TEXT, _dungeonTextPos, Color.White, 0.0f, _dungeonTextOrigin, 2.0f, SpriteEffects.None, 1.0f);
+        Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        Core.SpriteBatch.Draw(
+            _fondo,
+            new Rectangle(0, 0, Core.GraphicsDevice.Viewport.Width, Core.GraphicsDevice.Viewport.Height),
+            FondoVisible,
+            Color.White);
+        Core.SpriteBatch.End();
 
-    // Draw the Slime text slightly offset from it is original position and
-    // with a transparent color to give it a drop shadow.
-    Core.SpriteBatch.DrawString(_font, Plague_TEXT, _slimeTextPos + new Vector2(10, 10), dropShadowColor, 0.0f, _slimeTextOrigin, 2.0f, SpriteEffects.None, 1.0f);
+        GumService.Default.Draw();
 
-    // Draw the Slime text on top of that at its original position.
-    Core.SpriteBatch.DrawString(_font, Plague_TEXT, _slimeTextPos, Color.White, 0.0f, _slimeTextOrigin, 2.0f, SpriteEffects.None, 1.0f);
-
-    // Draw the press enter text.
-    Core.SpriteBatch.DrawString(_font, PRESS_ENTER_TEXT, _pressEnterPos, Color.White, 0.0f, _pressEnterOrigin, 2.0f, SpriteEffects.None, 0.0f);
-
-    // Always end the sprite batch when finished.
-    Core.SpriteBatch.End();
-}
-
+    }
 
 
 }

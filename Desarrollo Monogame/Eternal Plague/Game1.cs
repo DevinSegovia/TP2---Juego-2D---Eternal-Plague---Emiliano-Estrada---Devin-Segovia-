@@ -11,7 +11,7 @@ namespace Eternal_Plague;
 public class Game1 : Core
 {
 
-    public Game1() : base("Eternal Plague", 1200, 720, false)
+    public Game1() : base("Eternal Plague", 1225, 720, false)
     {
 
     }

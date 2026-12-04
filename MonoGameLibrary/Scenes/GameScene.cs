@@ -57,7 +57,7 @@ public class GameScene : Scene
     private static readonly Rectangle SliceSalir = new(0, 40, 43, 12);
     private const float NotepadOffsetY = -10f;
     private const float MenuOffsetY = 10f; // para subir o bajar el menú sobre la hoja
-    private const float MenuOffsetX = -3f;
+    private const float MenuOffsetX = -5f;
     private const float PausaEscala = 2f;
 
     private bool _estaPausado = false;
@@ -958,17 +958,23 @@ public class GameScene : Scene
         {
             _fumigadorSprite.Draw(Core.SpriteBatch, _fum_posicion);
         }
-        Core.SpriteBatch.DrawString(
-        font,
-        cantOleadas + "/20",
-        new Vector2(15, 15),
-        Color.Black,
-        0f,
-        Vector2.Zero, 2.0f,
-        SpriteEffects.None, 0f
-        );
+        Core.SpriteBatch.End();
+
+        Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        string textoOleadas = cantOleadas + "/20";
+        Vector2 posOleadas = new Vector2(15, 15);
+        float grosorBorde = 3f;
+
+        Core.SpriteBatch.DrawString(font, textoOleadas, posOleadas + new Vector2(-grosorBorde, 0f), Color.Black, 0f, Vector2.Zero, 3.0f, SpriteEffects.None, 0f);
+        Core.SpriteBatch.DrawString(font, textoOleadas, posOleadas + new Vector2(grosorBorde, 0f), Color.Black, 0f, Vector2.Zero, 3.0f, SpriteEffects.None, 0f);
+        Core.SpriteBatch.DrawString(font, textoOleadas, posOleadas + new Vector2(0f, -grosorBorde), Color.Black, 0f, Vector2.Zero, 3.0f, SpriteEffects.None, 0f);
+        Core.SpriteBatch.DrawString(font, textoOleadas, posOleadas + new Vector2(0f, grosorBorde), Color.Black, 0f, Vector2.Zero, 3.0f, SpriteEffects.None, 0f);
+
+        // Texto principal blanco encima
+        Core.SpriteBatch.DrawString(font, textoOleadas, posOleadas, Color.White, 0f, Vector2.Zero, 3.0f, SpriteEffects.None, 0f);
         Core.SpriteBatch.End();
         base.Draw(gameTime);
+
         GumService.Default.Draw();
     }
     protected override void Dispose(bool disposing)
