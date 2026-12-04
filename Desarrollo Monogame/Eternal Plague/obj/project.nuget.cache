@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Gk5bxkLd6Kg=",
+  "dgSpecHash": "27LzCSDz8eU=",
   "success": true,
-  "projectFilePath": "c:\\Users\\ASUS\\documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\Desarrollo Monogame\\Eternal Plague\\Eternal Plague.csproj",
+  "projectFilePath": "c:\\Users\\ASUS\\Documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\Desarrollo Monogame\\Eternal Plague\\Eternal Plague.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ASUS\\.nuget\\packages\\csvhelper\\33.1.0\\csvhelper.33.1.0.nupkg.sha512",
     "C:\\Users\\ASUS\\.nuget\\packages\\flatredball.gumcommon\\2026.5.8.1\\flatredball.gumcommon.2026.5.8.1.nupkg.sha512",

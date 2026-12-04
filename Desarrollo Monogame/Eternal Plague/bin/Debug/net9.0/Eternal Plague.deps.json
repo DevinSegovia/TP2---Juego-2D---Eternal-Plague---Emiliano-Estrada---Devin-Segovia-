@@ -190,6 +190,10 @@
         }
       },
       "MonoGameLibrary/1.0.0": {
+        "dependencies": {
+          "Gum.MonoGame": "2026.5.8.1",
+          "MonoGame.Framework.DesktopGL": "3.8.6.1"
+        },
         "runtime": {
           "MonoGameLibrary.dll": {
             "assemblyVersion": "1.0.0.0",

@@ -30,6 +30,8 @@ public abstract class Scene : IDisposable
         // Set the root directory for content to the same as the root directory
         // for the game's content.
         Content.RootDirectory = Core.Content.RootDirectory;
+
+        
     }
 
     // Finalizer, called when object is cleaned up by garbage collector.

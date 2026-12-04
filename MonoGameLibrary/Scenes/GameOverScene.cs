@@ -32,6 +32,7 @@ public class GameOverScene : Scene
     public override void Initialize()
     {
         // LoadContent is called during base.Initialize().
+         Core.ExitOnEscape = false;
         base.Initialize();
 
         // While on the title screen, we can enable exit on escape so the player

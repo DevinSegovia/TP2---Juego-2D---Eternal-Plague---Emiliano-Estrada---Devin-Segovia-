@@ -41,7 +41,7 @@ public class Game1 : Core
 
         // Tell the Gum service which content manager to use. We will tell it to
 
-        
+
         // use the global content manager from our Core.
         GumService.Default.ContentLoader.XnaContentManager = Core.Content;
 

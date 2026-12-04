@@ -277,6 +277,10 @@
       "MonoGameLibrary/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "Gum.MonoGame": "2026.5.8.1",
+          "MonoGame.Framework.DesktopGL": "3.8.0"
+        },
         "compile": {
           "bin/placeholder/MonoGameLibrary.dll": {}
         },
@@ -722,11 +726,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\ASUS\\documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\Desarrollo Monogame\\Eternal Plague\\Eternal Plague.csproj",
+      "projectUniqueName": "c:\\Users\\ASUS\\Documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\Desarrollo Monogame\\Eternal Plague\\Eternal Plague.csproj",
       "projectName": "Eternal Plague",
-      "projectPath": "c:\\Users\\ASUS\\documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\Desarrollo Monogame\\Eternal Plague\\Eternal Plague.csproj",
+      "projectPath": "c:\\Users\\ASUS\\Documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\Desarrollo Monogame\\Eternal Plague\\Eternal Plague.csproj",
       "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\ASUS\\documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\Desarrollo Monogame\\Eternal Plague\\obj\\",
+      "outputPath": "c:\\Users\\ASUS\\Documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\Desarrollo Monogame\\Eternal Plague\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -743,8 +747,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "c:\\Users\\ASUS\\documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj": {
-              "projectPath": "c:\\Users\\ASUS\\documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj"
+            "c:\\Users\\ASUS\\Documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj": {
+              "projectPath": "c:\\Users\\ASUS\\Documents\\TP2---Juego-2D---Eternal-Plague---Emiliano-Estrada---Devin-Segovia-\\MonoGameLibrary\\MonoGameLibrary.csproj"
             }
           }
         }

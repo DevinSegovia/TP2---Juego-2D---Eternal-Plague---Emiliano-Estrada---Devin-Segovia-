@@ -104,7 +104,7 @@ public class Core : Game
         Input.Update(gameTime);
 
 
-        if (ExitOnEscape && Input.Keyboard.WasKeyJustPressed(Keys.Escape))
+        if (ExitOnEscape && Input.Keyboard.WasKeyJustPressed(Keys.X))
         {
             Exit();
         }
